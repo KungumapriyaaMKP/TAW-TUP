@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Award, ChevronLeft, ChevronRight, Trophy } from 'lucide-react';
+import results2026 from '../assets/results/2026.jpg';
 import results2024 from '../assets/results/2024.jpg';
 import results2023 from '../assets/results/2023.jpeg';
 
@@ -7,6 +8,21 @@ const Results = () => {
   const [activeYearIndex, setActiveYearIndex] = useState(0);
 
   const resultsData = [
+    {
+      year: "2026",
+      badge: "⭐ OUR PROUD NEET ACHIEVERS",
+      themeColor: "#d4af37",
+      accentColor: "rgba(212, 175, 55, 0.06)",
+      topper: {
+        name: "",
+        score: "",
+        rank: "",
+        college: "",
+        image: results2026,
+        quote: ""
+      },
+      achievers: []
+    },
     {
       year: "2024",
       badge: "⭐ RECORD-BREAKING SEATS",
@@ -380,15 +396,74 @@ const Results = () => {
               }}></span>
             </span>
           </h1>
-          <p style={{
-            color: 'var(--text-light)',
-            fontSize: '1.15rem',
-            maxWidth: '750px',
+          <div style={{
+            maxWidth: '880px',
             margin: '0 auto',
-            lineHeight: '1.7'
+            padding: '2rem 2.25rem',
+            background: 'linear-gradient(135deg, rgba(212, 175, 55, 0.08) 0%, rgba(45, 52, 148, 0.05) 100%)',
+            border: '1px solid rgba(212, 175, 55, 0.35)',
+            borderLeft: '5px solid #d4af37',
+            boxShadow: '0 15px 35px -15px rgba(212, 175, 55, 0.35)'
           }}>
-            Every year, our students break records and secure coveted government medical seats. Explore our year-wise topper profiles and outstanding college placements.
-          </p>
+            <p style={{
+              color: '#334155',
+              fontSize: '1.15rem',
+              margin: 0,
+              lineHeight: '1.7'
+            }}>
+              Out of <strong style={{color: 'var(--primary-blue)'}}>92 NEET Aspirants</strong> from Toppers Academy, <strong style={{color: 'var(--primary-blue)'}}>55 students</strong> have qualified for admission to Government, Private, and Deemed Medical Colleges, based on their NEET merit and reservation eligibility. We are proud of their outstanding achievement!
+            </p>
+
+            <div style={{
+              display: 'flex',
+              justifyContent: 'center',
+              alignItems: 'center',
+              flexWrap: 'wrap',
+              gap: '1.25rem',
+              marginTop: '1.5rem'
+            }}>
+              <div style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.6rem',
+                background: '#ffffff',
+                border: '1px solid rgba(212, 175, 55, 0.4)',
+                padding: '0.6rem 1.4rem',
+                boxShadow: '0 8px 20px -10px rgba(0,0,0,0.15)'
+              }}>
+                <Trophy size={20} color="#d4af37" />
+                <span style={{
+                  fontFamily: 'var(--font-heading)',
+                  fontWeight: '800',
+                  fontSize: '1.3rem',
+                  color: 'var(--primary-blue)'
+                }}>
+                  55<span style={{color: '#94a3b8', fontWeight: '600'}}>/92</span>
+                </span>
+                <span style={{fontSize: '0.85rem', fontWeight: '700', color: '#64748b', letterSpacing: '0.5px'}}>
+                  MERIT SEATS
+                </span>
+              </div>
+
+              <div style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                background: 'linear-gradient(135deg, #d4af37 0%, #b8860b 100%)',
+                padding: '0.6rem 1.6rem',
+                boxShadow: '0 10px 25px -8px rgba(212, 175, 55, 0.6)'
+              }}>
+                <span style={{
+                  fontFamily: 'var(--font-heading)',
+                  fontWeight: '800',
+                  fontSize: '1.3rem',
+                  color: '#ffffff',
+                  letterSpacing: '0.5px'
+                }}>
+                  ~60% SUCCESS RATE
+                </span>
+              </div>
+            </div>
+          </div>
         </div>
 
         {/* Year Selector Tabs */}
@@ -396,6 +471,7 @@ const Results = () => {
           display: 'flex',
           justifyContent: 'center',
           gap: '1.2rem',
+          marginTop: '2.5rem',
           marginBottom: '3.5rem'
         }}>
           {resultsData.map((data, index) => (
@@ -415,7 +491,7 @@ const Results = () => {
 
         {/* Dynamic Slide Container */}
         {(() => {
-          const imageOnlyYears = new Set(['2023', '2024']);
+          const imageOnlyYears = new Set(['2023', '2024', '2026']);
           const isImageOnlyYear = imageOnlyYears.has(currentData.year);
           return (
             <div
@@ -430,7 +506,7 @@ const Results = () => {
             >
               {isImageOnlyYear ? (
                 <div style={{display: 'flex', justifyContent: 'center'}}>
-                  <div style={{maxWidth: 560, width: '100%'}}>
+                  <div style={{maxWidth: 720, width: '100%'}}>
                     <img
                       src={currentData.topper.image}
                       alt={currentData.topper.name || 'Results 2023'}

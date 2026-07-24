@@ -1,9 +1,21 @@
-import { Brain, ArrowRight } from 'lucide-react';
+import { Brain, ArrowRight, Volume2, VolumeX } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+import mindDynamicsVideo from '../assets/Mind Dynamics.mp4';
 
 const MindDynamics = () => {
   const sectionRef = useRef(null);
   const [isVisible, setIsVisible] = useState(false);
+  const videoRef = useRef(null);
+  const [isMuted, setIsMuted] = useState(true);
+
+  useEffect(() => {
+    const v = videoRef.current;
+    if (!v) return;
+    const onVolumeChange = () => setIsMuted(!!v.muted);
+    v.addEventListener('volumechange', onVolumeChange);
+    setIsMuted(!!v.muted);
+    return () => v.removeEventListener('volumechange', onVolumeChange);
+  }, []);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -132,23 +144,60 @@ const MindDynamics = () => {
             style={{flex: '0 0 340px', transformStyle: 'preserve-3d'}}
           >
             <div className="video-container-3d" style={{
-              borderRadius: '28px', 
-              overflow: 'hidden', 
+              position: 'relative',
+              borderRadius: '28px',
+              overflow: 'hidden',
               boxShadow: '0 30px 60px rgba(0,0,0,0.5)',
               border: '12px solid #1e293b',
               width: '320px',
               height: '570px',
               background: '#000'
             }}>
-              <iframe 
-                width="100%" 
-                height="100%" 
-                src="https://www.youtube.com/embed/THbPQAA3pFY?autoplay=1&mute=1&loop=1&playlist=THbPQAA3pFY&controls=1&rel=0&modestbranding=1&playsinline=1"
+              <video
+                ref={videoRef}
+                src={mindDynamicsVideo}
                 title="Mind Dynamics Video"
-                frameBorder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowFullScreen
-              ></iframe>
+                width="100%"
+                height="100%"
+                controls
+                playsInline
+                muted={isMuted}
+                loop
+                style={{
+                  width: '100%',
+                  height: '100%',
+                  display: 'block',
+                  objectFit: 'cover'
+                }}
+              />
+              <button
+                aria-label="Toggle mute"
+                onClick={() => {
+                  const v = videoRef.current;
+                  if (!v) return;
+                  v.muted = !v.muted;
+                  try { if (!v.muted) v.play().catch(() => {}); } catch (e) {}
+                  setIsMuted(!!v.muted);
+                }}
+                style={{
+                  position: 'absolute',
+                  right: '12px',
+                  top: '12px',
+                  zIndex: 20,
+                  background: 'rgba(0,0,0,0.5)',
+                  border: 'none',
+                  color: 'white',
+                  width: '44px',
+                  height: '44px',
+                  borderRadius: '10px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  cursor: 'pointer'
+                }}
+              >
+                {isMuted ? <VolumeX size={18} /> : <Volume2 size={18} />}
+              </button>
             </div>
           </div>
           </div>
