@@ -1,7 +1,7 @@
-import { Target, Lightbulb, Award, Users, GraduationCap, Brain, ArrowRight, Sparkles } from 'lucide-react';
+import { Target, Lightbulb, Award, Users, GraduationCap, Brain, ArrowRight, Sparkles, Volume2, VolumeX } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
 import './About.css';
-import galleryImg1 from '../assets/our gallery/2026-02-18.webp';
-import galleryImg2 from '../assets/our gallery/unnamed (5).webp';
+import introVideo from '../assets/new intro.mp4';
 
 import facultyImg from '../assets/our gallery/WhatsApp Image 2021-10-23 at 10.58.11 AM.webp';
 import booksImg from '../assets/books image.png';
@@ -11,6 +11,18 @@ import foundationCoursesImg from '../assets/our gallery/foundation courses.webp'
 import hostelImg from '../assets/hostel.png';
 
 const About = () => {
+  const videoRef = useRef(null);
+  const [isMuted, setIsMuted] = useState(true);
+
+  useEffect(() => {
+    const v = videoRef.current;
+    if (!v) return;
+    const onVolumeChange = () => setIsMuted(!!v.muted);
+    v.addEventListener('volumechange', onVolumeChange);
+    setIsMuted(!!v.muted);
+    return () => v.removeEventListener('volumechange', onVolumeChange);
+  }, []);
+
   const missionPoints = [
     "To provide high-quality NEET coaching with conceptual clarity.",
     "To build strong academic foundations in Physics, Chemistry, and Biology.",
@@ -68,25 +80,59 @@ const About = () => {
         {/* Block A: Overlapping Images & Welcome Text */}
         <div className="about-hero-grid mb-5">
           
-          {/* Left Column: Image Showcase */}
-          <div className="about-image-showcase">
-            <div className="about-image-wrapper primary-image-card">
-              <img 
-                src={galleryImg1} 
-                alt="Smart Classes at Toppers Academy" 
+          {/* Left Column: Intro Video Showcase */}
+          <div className="about-image-showcase" style={{height: 'auto'}}>
+            <div
+              className="about-image-wrapper primary-image-card"
+              style={{
+                position: 'relative',
+                width: '100%',
+                maxWidth: '380px',
+                height: 'auto',
+                aspectRatio: '478 / 850',
+                margin: '0 auto'
+              }}
+            >
+              <video
+                ref={videoRef}
+                src={introVideo}
+                title="Toppers Academy Intro Video"
                 className="about-showcase-img"
-                loading="lazy"
+                controls
+                playsInline
+                muted={isMuted}
+                loop
+                style={{objectFit: 'cover'}}
               />
+              <button
+                aria-label="Toggle mute"
+                onClick={() => {
+                  const v = videoRef.current;
+                  if (!v) return;
+                  v.muted = !v.muted;
+                  try { if (!v.muted) v.play().catch(() => {}); } catch (e) {}
+                  setIsMuted(!!v.muted);
+                }}
+                style={{
+                  position: 'absolute',
+                  right: '12px',
+                  top: '12px',
+                  zIndex: 20,
+                  background: 'rgba(0,0,0,0.5)',
+                  border: 'none',
+                  color: 'white',
+                  width: '40px',
+                  height: '40px',
+                  borderRadius: '10px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  cursor: 'pointer'
+                }}
+              >
+                {isMuted ? <VolumeX size={16} /> : <Volume2 size={16} />}
+              </button>
               <div className="about-image-accent-glow"></div>
-            </div>
-            
-            <div className="about-image-wrapper secondary-image-card">
-              <img 
-                src={galleryImg2} 
-                alt="Students studying at Toppers Academy" 
-                className="about-showcase-img"
-                loading="lazy"
-              />
             </div>
           </div>
 
