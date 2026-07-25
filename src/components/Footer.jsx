@@ -72,7 +72,7 @@ const Footer = () => {
         </div>
       </div>
       <div className="footer-bottom">
-        <p className="text-center" style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', alignItems: 'center', justifyContent: 'center' }}>
+        <div className="text-center" style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', alignItems: 'center', justifyContent: 'center' }}>
           <span>&copy; {new Date().getFullYear()} Toppers Academy. All Rights Reserved.</span>
           <span style={{ fontSize: '0.95rem', opacity: '0.95', display: 'flex', flexWrap: 'wrap', gap: '0.5rem', justifyContent: 'center', alignItems: 'center' }}>
             <div className="active-indicator" title="Currently Active">
@@ -81,9 +81,11 @@ const Footer = () => {
             <span style={{ color: '#cbd5e1' }}>Developed by</span>
             <a href="https://www.linkedin.com/in/kungumapriyaa-m/" target="_blank" rel="noopener noreferrer" className="developer-link">Kungumapriyaa M</a>
             <span style={{ color: '#64748b', fontSize: '1.2rem', fontWeight: 'bold' }}>•</span>
+            <a href="tel:+917867896369" className="developer-email">+91 78678 96369</a>
+            <span style={{ color: '#64748b', fontSize: '1.2rem', fontWeight: 'bold' }}>•</span>
             <a href="mailto:kungumapriyaamkp5@gmail.com" className="developer-email">kungumapriyaamkp5@gmail.com</a>
           </span>
-        </p>
+        </div>
       </div>
     </footer>
   );

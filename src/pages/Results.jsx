@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { Award, ChevronLeft, ChevronRight, Trophy } from 'lucide-react';
 import results2026 from '../assets/results/2026.jpg';
 import results2024 from '../assets/results/2024.jpg';
@@ -66,6 +66,22 @@ const Results = () => {
 
   const handlePrev = () => {
     setActiveYearIndex((prev) => (prev - 1 + resultsData.length) % resultsData.length);
+  };
+
+  const touchStartX = useRef(0);
+
+  const handleTouchStart = (e) => {
+    touchStartX.current = e.touches[0].clientX;
+  };
+
+  const handleTouchEnd = (e) => {
+    const deltaX = e.changedTouches[0].clientX - touchStartX.current;
+    if (Math.abs(deltaX) < 50) return;
+    if (deltaX < 0) {
+      handleNext();
+    } else {
+      handlePrev();
+    }
   };
 
   const currentData = resultsData[activeYearIndex];
@@ -315,6 +331,34 @@ const Results = () => {
           border-radius: 0 !important;
         }
 
+        .results-swipe-arrow {
+          flex: 0 0 auto;
+          width: 46px;
+          height: 46px;
+          border-radius: 50%;
+          background: #ffffff;
+          border: 1px solid #e2e8f0;
+          color: var(--primary-blue);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          cursor: pointer;
+          box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+          transition: all 0.25s ease;
+        }
+
+        .results-swipe-arrow:hover {
+          background: var(--primary-blue);
+          color: #ffffff;
+          transform: scale(1.08);
+        }
+
+        @media (max-width: 900px) {
+          .results-swipe-arrow {
+            display: none;
+          }
+        }
+
         .results-slide-nav-btn:hover {
           background: var(--primary-blue);
           color: #ffffff;
@@ -438,7 +482,7 @@ const Results = () => {
                   fontSize: '1.3rem',
                   color: 'var(--primary-blue)'
                 }}>
-                  55<span style={{color: '#94a3b8', fontWeight: '600'}}>/92</span>
+                  55<span style={{color: '#b8860b', fontWeight: '800'}}>/92</span>
                 </span>
                 <span style={{fontSize: '0.85rem', fontWeight: '700', color: '#64748b', letterSpacing: '0.5px'}}>
                   MERIT SEATS
@@ -505,8 +549,23 @@ const Results = () => {
               }}
             >
               {isImageOnlyYear ? (
-                <div style={{display: 'flex', justifyContent: 'center'}}>
-                  <div style={{maxWidth: 720, width: '100%'}}>
+                <div className="results-swipe-row" style={{display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '1rem'}}>
+                  {resultsData.length > 1 && (
+                    <button
+                      onClick={handlePrev}
+                      className="results-swipe-arrow"
+                      title="Previous Year Results"
+                      aria-label="Previous Year Results"
+                    >
+                      <ChevronLeft size={26} />
+                    </button>
+                  )}
+
+                  <div
+                    style={{maxWidth: 720, width: '100%'}}
+                    onTouchStart={handleTouchStart}
+                    onTouchEnd={handleTouchEnd}
+                  >
                     <img
                       src={currentData.topper.image}
                       alt={currentData.topper.name || 'Results 2023'}
@@ -514,6 +573,17 @@ const Results = () => {
                       style={{width: '100%', height: 'auto', display: 'block'}}
                     />
                   </div>
+
+                  {resultsData.length > 1 && (
+                    <button
+                      onClick={handleNext}
+                      className="results-swipe-arrow"
+                      title="Next Year Results"
+                      aria-label="Next Year Results"
+                    >
+                      <ChevronRight size={26} />
+                    </button>
+                  )}
                 </div>
               ) : (
                 <>
@@ -581,7 +651,9 @@ const Results = () => {
             fontSize: '1rem',
             fontFamily: 'var(--font-heading)',
             fontWeight: '700',
-            color: '#64748b'
+            color: '#64748b',
+            textAlign: 'center',
+            lineHeight: '1.8'
           }}>
             {resultsData.length > 2 && (
               <>

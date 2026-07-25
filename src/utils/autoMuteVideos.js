@@ -51,6 +51,7 @@ function onFirstInteraction() {
 function onScroll() {
   trackedVideos.forEach(video => {
     if (isVideoVisible(video)) {
+      if (video.paused) video.play().catch(() => {});
       if (userHasInteracted) unmuteVideo(video);
     } else {
       muteVideo(video);
@@ -61,12 +62,18 @@ function onScroll() {
 function trackVideo(video) {
   if (trackedVideos.has(video)) return;
 
-  // Ensure it starts muted & playing
   video.muted = true;
-  video.autoplay = true;
   video.playsInline = true;
   video.loop = true;
-  video.play().catch(() => {});
+
+  if (isVideoVisible(video)) {
+    // Above/near the fold: safe to buffer & play immediately
+    video.autoplay = true;
+    video.play().catch(() => {});
+  } else {
+    // Off-screen: defer downloading until it actually scrolls into view
+    if (!video.getAttribute('preload')) video.preload = 'metadata';
+  }
 
   trackedVideos.add(video);
 }

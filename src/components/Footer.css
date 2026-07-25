@@ -82,6 +82,12 @@
   font-size: 0.9rem;
 }
 
+@media (max-width: 640px) {
+  .footer-bottom {
+    padding-bottom: 6.5rem;
+  }
+}
+
 .developer-link {
   color: #f59e0b;
   font-weight: 800;
