@@ -1,6 +1,7 @@
 import { useState, useRef } from 'react';
 import { Award, ChevronLeft, ChevronRight, Trophy } from 'lucide-react';
 import results2026 from '../assets/results/2026.jpg';
+import results2026New from '../assets/results/2026 new.png';
 import results2024 from '../assets/results/2024.jpg';
 import results2023 from '../assets/results/2023.jpeg';
 
@@ -19,6 +20,7 @@ const Results = () => {
         rank: "",
         college: "",
         image: results2026,
+        extraImages: [results2026New],
         quote: ""
       },
       achievers: []
@@ -562,16 +564,33 @@ const Results = () => {
                   )}
 
                   <div
-                    style={{maxWidth: 720, width: '100%'}}
+                    style={{
+                      maxWidth: currentData.topper.extraImages?.length ? 1000 : 720,
+                      width: '100%',
+                      display: 'flex',
+                      flexWrap: 'wrap',
+                      justifyContent: 'center',
+                      alignItems: 'flex-start',
+                      gap: '1.5rem'
+                    }}
                     onTouchStart={handleTouchStart}
                     onTouchEnd={handleTouchEnd}
                   >
-                    <img
-                      src={currentData.topper.image}
-                      alt={currentData.topper.name || 'Results 2023'}
-                      loading="lazy"
-                      style={{width: '100%', height: 'auto', display: 'block'}}
-                    />
+                    {[currentData.topper.image, ...(currentData.topper.extraImages || [])].map((img, i) => (
+                      <img
+                        key={i}
+                        src={img}
+                        alt={currentData.topper.name || `Results ${currentData.year}`}
+                        loading="lazy"
+                        style={{
+                          flex: currentData.topper.extraImages?.length ? '1 1 420px' : '1 1 100%',
+                          maxWidth: currentData.topper.extraImages?.length ? 460 : 720,
+                          width: '100%',
+                          height: 'auto',
+                          display: 'block'
+                        }}
+                      />
+                    ))}
                   </div>
 
                   {resultsData.length > 1 && (
