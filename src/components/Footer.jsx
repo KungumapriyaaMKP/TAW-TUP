@@ -79,13 +79,13 @@ const Footer = () => {
               <span className="active-dot"></span>
             </div>
             <span style={{ color: '#cbd5e1' }}>Developed by</span>
-            <a href="https://sumyawebstudio.netlify.app/" target="_blank" rel="noopener noreferrer" className="developer-link">Sumya Web Studio</a>
+            <a href="https://sumyatechstudios.in" target="_blank" rel="noopener noreferrer" className="developer-link">Sumya Web Studio</a>
             <span style={{ color: '#64748b', fontSize: '1.2rem', fontWeight: 'bold' }}>•</span>
             <a href="https://www.instagram.com/sumya.web.studio/" target="_blank" rel="noopener noreferrer" className="developer-email">Instagram</a>
             <span style={{ color: '#64748b', fontSize: '1.2rem', fontWeight: 'bold' }}>•</span>
             <a href="https://www.linkedin.com/in/sumya-web-studio-undefined-0961aa434/" target="_blank" rel="noopener noreferrer" className="developer-email">LinkedIn</a>
             <span style={{ color: '#64748b', fontSize: '1.2rem', fontWeight: 'bold' }}>•</span>
-            <a href="mailto:sumyawebstudio@gmail.com" className="developer-email">sumyawebstudio@gmail.com</a>
+            <a href="mailto:info@sumyatechstudios.in" className="developer-email">info@sumyatechstudios.in</a>
           </span>
         </div>
       </div>
